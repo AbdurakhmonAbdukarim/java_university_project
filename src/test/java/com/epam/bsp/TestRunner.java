@@ -2,6 +2,7 @@ package com.epam.bsp;
 
 import com.epam.bsp.dao.CsvDaoTest;
 import com.epam.bsp.entity.EntityTest;
+import com.epam.bsp.service.FurnitureServiceTest;
 
 /**
  * Pure-Java test runner executing all unit test suites.
@@ -16,6 +17,9 @@ public final class TestRunner {
 
         CsvDaoTest.runAll();
         System.out.println("[PASS] CsvDaoTest");
+
+        FurnitureServiceTest.runAll();
+        System.out.println("[PASS] FurnitureServiceTest");
 
         System.out.println("All unit tests passed!");
     }

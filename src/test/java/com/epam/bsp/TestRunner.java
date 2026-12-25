@@ -1,5 +1,6 @@
 package com.epam.bsp;
 
+import com.epam.bsp.controller.ControllerTest;
 import com.epam.bsp.dao.CsvDaoTest;
 import com.epam.bsp.entity.EntityTest;
 import com.epam.bsp.service.FurnitureServiceTest;
@@ -20,6 +21,9 @@ public final class TestRunner {
 
         FurnitureServiceTest.runAll();
         System.out.println("[PASS] FurnitureServiceTest");
+
+        ControllerTest.runAll();
+        System.out.println("[PASS] ControllerTest");
 
         System.out.println("All unit tests passed!");
     }

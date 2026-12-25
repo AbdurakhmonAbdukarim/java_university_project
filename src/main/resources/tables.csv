@@ -1,0 +1,5 @@
+id;name;price;weightKg;quantity;shape;seatingCapacity;lengthCm;widthCm;heightCm
+5;Oak Family Dining Table;450.00;42.0;6;Rectangular;6;180;90;75
+6;Round Glass Coffee Table;199.00;19.5;12;Round;4;90;90;45
+7;Standing Office Desk;349.00;31.0;8;Rectangular;1;140;70;110
+8;Compact Bistro Table;129.00;14.0;15;Square;2;75;75;74

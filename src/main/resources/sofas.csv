@@ -1,0 +1,5 @@
+id;name;price;weightKg;quantity;upholstery;seats;foldable
+9;Nordic Velvet 3-Seater;890.00;62.0;4;Velvet;3;true
+10;Chesterfield Leather Sofa;1450.00;78.0;2;Leather;3;false
+11;Compact Studio Loveseat;520.00;44.5;7;Linen;2;true
+12;Corner Sectional Lounge;1790.00;95.0;3;Microfiber;5;false

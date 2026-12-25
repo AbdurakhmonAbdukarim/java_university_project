@@ -1,0 +1,5 @@
+id;name;price;weightKg;quantity;material;hasArmrests;maxLoadKg
+1;Ergonomic Mesh Chair;149.50;12.5;10;Mesh;true;130
+2;Classic Oak Dining Chair;89.00;6.8;24;Wood;false;110
+3;Executive Leather Chair;299.00;18.2;5;Leather;true;150
+4;Minimalist Plastic Stool;35.00;3.1;40;Plastic;false;95

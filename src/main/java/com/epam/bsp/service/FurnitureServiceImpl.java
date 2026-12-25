@@ -19,17 +19,20 @@ import java.util.Map;
 public class FurnitureServiceImpl implements FurnitureService {
     private static final Map<String, Comparator<Furniture>> SORT_COMPARATORS = createComparators();
 
+    private final Map<Class<? extends Furniture>, FurnitureDao<? extends Furniture>> localDaos;
     private final DaoFactory daoFactory;
 
     public FurnitureServiceImpl() {
-        this(DaoFactory.getInstance());
+        this.daoFactory = DaoFactory.getInstance();
+        this.localDaos = null;
     }
 
-    public FurnitureServiceImpl(DaoFactory daoFactory) {
-        if (daoFactory == null) {
-            throw new IllegalArgumentException("DaoFactory must not be null");
+    public FurnitureServiceImpl(Map<Class<? extends Furniture>, FurnitureDao<? extends Furniture>> daos) {
+        if (daos == null || daos.isEmpty()) {
+            throw new IllegalArgumentException("DAO map must not be null or empty");
         }
-        this.daoFactory = daoFactory;
+        this.daoFactory = null;
+        this.localDaos = Collections.unmodifiableMap(new LinkedHashMap<>(daos));
     }
 
     @Override
@@ -41,12 +44,19 @@ public class FurnitureServiceImpl implements FurnitureService {
         try {
             if (Furniture.class.equals(criteria.getTargetType())) {
                 List<Furniture> combined = new ArrayList<>();
-                for (FurnitureDao<? extends Furniture> dao : daoFactory.getAllDaos()) {
+                Iterable<FurnitureDao<? extends Furniture>> daos =
+                        localDaos != null ? localDaos.values() : daoFactory.getAllDaos();
+                for (FurnitureDao<? extends Furniture> dao : daos) {
                     combined.addAll(findInDao((FurnitureDao<Furniture>) dao, (SearchCriteria<Furniture>) criteria));
                 }
                 return (List<A>) combined;
             }
-            FurnitureDao<A> dao = daoFactory.getDao(criteria.getTargetType());
+            FurnitureDao<A> dao = localDaos != null
+                    ? (FurnitureDao<A>) localDaos.get(criteria.getTargetType())
+                    : daoFactory.getDao(criteria.getTargetType());
+            if (dao == null) {
+                throw new ServiceException("No DAO registered for type: " + criteria.getTargetType().getName());
+            }
             return dao.find(criteria);
         } catch (DaoException | RuntimeException e) {
             throw new ServiceException("Failed to search furniture: " + e.getMessage(), e);

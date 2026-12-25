@@ -4,7 +4,6 @@ import static com.epam.bsp.TestAssertions.assertEquals;
 import static com.epam.bsp.TestAssertions.assertThrows;
 import static com.epam.bsp.TestAssertions.assertTrue;
 
-import com.epam.bsp.dao.DaoFactory;
 import com.epam.bsp.dao.FurnitureDao;
 import com.epam.bsp.dao.FurnitureDaoImpl;
 import com.epam.bsp.dao.criteria.ChairCriteria;
@@ -21,32 +20,25 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Unit tests for {@link FurnitureServiceImpl} and {@link ServiceFactory}.
+ * Unit tests for {@link FurnitureServiceImpl}.
  */
 public class FurnitureServiceTest {
-    private static boolean daoInitialized = false;
-
     public static void runAll() throws Exception {
-        ensureTestDaoFactory();
-        testFindWithCriteria();
-        testListAllSortedAndInvalidSortField();
-        testCalculateTotalInventoryCost();
+        FurnitureService service = createTestService();
+        testFindWithCriteria(service);
+        testListAllSortedAndInvalidSortField(service);
+        testCalculateTotalInventoryCost(service);
     }
 
-    public static void ensureTestDaoFactory() {
-        if (daoInitialized) {
-            return;
-        }
+    public static FurnitureService createTestService() {
         Map<Class<? extends Furniture>, FurnitureDao<? extends Furniture>> map = new LinkedHashMap<>();
         map.put(Chair.class, new FurnitureDaoImpl<>(new ChairCsvSourceImpl("test_chairs.csv")));
         map.put(Table.class, new FurnitureDaoImpl<>(new TableCsvSourceImpl("test_tables.csv")));
         map.put(Sofa.class, new FurnitureDaoImpl<>(new SofaCsvSourceImpl("test_sofas.csv")));
-        DaoFactory.getInstance().init(map);
-        daoInitialized = true;
+        return new FurnitureServiceImpl(map);
     }
 
-    private static void testFindWithCriteria() throws ServiceException {
-        FurnitureService service = new FurnitureServiceImpl();
+    private static void testFindWithCriteria(FurnitureService service) throws ServiceException {
         ChairCriteria criteria = new ChairCriteria();
         criteria.addPriceRange(new Range<>(100.0, 200.0));
         List<Chair> chairs = service.find(criteria);
@@ -54,8 +46,7 @@ public class FurnitureServiceTest {
         assertEquals("Test Mesh Chair", chairs.get(0).getName(), "Chair name mismatch");
     }
 
-    private static void testListAllSortedAndInvalidSortField() throws ServiceException {
-        FurnitureService service = new FurnitureServiceImpl();
+    private static void testListAllSortedAndInvalidSortField(FurnitureService service) throws ServiceException {
         List<Furniture> byPriceDesc = service.listAllSorted("price", false);
         assertEquals(4, byPriceDesc.size(), "Should list all 4 test furniture items");
         assertTrue(
@@ -68,8 +59,7 @@ public class FurnitureServiceTest {
                 "Unsupported sort field must throw ServiceException");
     }
 
-    private static void testCalculateTotalInventoryCost() throws ServiceException {
-        FurnitureService service = new FurnitureServiceImpl();
+    private static void testCalculateTotalInventoryCost(FurnitureService service) throws ServiceException {
         // 80*5 + 160*3 + 210*4 + 750*2 = 400 + 480 + 840 + 1500 = 3220.0
         assertEquals(3220.0, service.calculateTotalInventoryCost(), "Total inventory cost mismatch");
     }

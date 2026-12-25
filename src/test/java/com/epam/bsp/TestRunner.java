@@ -4,6 +4,7 @@ import com.epam.bsp.controller.ControllerTest;
 import com.epam.bsp.dao.CsvDaoTest;
 import com.epam.bsp.entity.EntityTest;
 import com.epam.bsp.service.FurnitureServiceTest;
+import com.epam.bsp.startup.PropertiesConfigTest;
 
 /**
  * Pure-Java test runner executing all unit test suites.
@@ -24,6 +25,9 @@ public final class TestRunner {
 
         ControllerTest.runAll();
         System.out.println("[PASS] ControllerTest");
+
+        PropertiesConfigTest.runAll();
+        System.out.println("[PASS] PropertiesConfigTest");
 
         System.out.println("All unit tests passed!");
     }

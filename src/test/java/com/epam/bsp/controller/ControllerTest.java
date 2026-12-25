@@ -6,7 +6,6 @@ import static com.epam.bsp.TestAssertions.assertTrue;
 import com.epam.bsp.dao.criteria.SearchCriteria;
 import com.epam.bsp.entity.Furniture;
 import com.epam.bsp.service.FurnitureService;
-import com.epam.bsp.service.FurnitureServiceImpl;
 import com.epam.bsp.service.FurnitureServiceTest;
 import com.epam.bsp.service.ServiceException;
 import java.util.List;
@@ -16,8 +15,7 @@ import java.util.List;
  */
 public class ControllerTest {
     public static void runAll() {
-        FurnitureServiceTest.ensureTestDaoFactory();
-        Controller controller = new ControllerImpl(new FurnitureServiceImpl());
+        Controller controller = new ControllerImpl(FurnitureServiceTest.createTestService());
 
         testValidCommands(controller);
         testInvalidCommands(controller);
